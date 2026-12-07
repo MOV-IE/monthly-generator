@@ -76,9 +76,10 @@ textarea{width:100%;height:64px;border:1px solid #ccc;border-radius:6px;padding:
     <div class="row"><label>형태</label><div class="seg" data-k="format"><button data-v="insert">속지 2면</button><button data-v="wall">큰 달력</button></div></div>
     <div class="row" id="yearFrontRow"><label>맨 앞에 연간 달력</label><input type="checkbox" data-k="yearFront"></div>
     <div class="row"><label>종류</label><div class="seg" data-k="mode"><button data-v="dated">날짜형</button><button data-v="blank">만년형</button></div></div>
-    <div class="row"><label>연도</label><input type="number" data-k="year" min="2000" max="2100"></div>
-    <div class="row"><label>시작 월</label><input type="number" data-k="from" min="1" max="12"></div>
-    <div class="row"><label>끝 월</label><input type="number" data-k="to" min="1" max="12"></div>
+    <div class="row datedRow"><label>연도</label><input type="number" data-k="year" min="2000" max="2100"></div>
+    <div class="row datedRow"><label>시작 월</label><input type="number" data-k="from" min="1" max="12"></div>
+    <div class="row datedRow"><label>끝 월</label><input type="number" data-k="to" min="1" max="12"></div>
+    <div class="row" id="countRow"><label>만들 장 수</label><input type="number" data-k="count" min="1" max="36"></div>
     <div class="row"><label>달 표시</label><div class="seg" data-k="style"><button data-v="1">1</button><button data-v="01">01</button><button data-v="jan">jan</button><button data-v="1jan">1 jan.</button></div></div>
     <div class="row"><label>연도 위치</label><div class="seg" data-k="yearPos"><button data-v="br">아래</button><button data-v="month">월 밑</button><button data-v="none">없음</button></div></div>
     <div class="row"><label>주 줄 수</label><div class="seg" data-k="rows"><button data-v="6">6줄 고정</button><button data-v="auto">달마다</button></div></div>
@@ -174,7 +175,7 @@ textarea{width:100%;height:64px;border:1px solid #ccc;border-radius:6px;padding:
 <script>
 let HOL = {"2026-01-01": "1월1일", "2026-02-17": "설날", "2026-02-16": "설날", "2026-02-18": "설날", "2026-03-01": "삼일절", "2026-05-24": "부처님오신날", "2026-05-01": "노동절", "2026-05-05": "어린이날", "2026-06-06": "현충일", "2026-07-17": "제헌절", "2026-08-15": "광복절", "2026-10-03": "개천절", "2026-10-09": "한글날", "2026-09-25": "추석", "2026-09-24": "추석", "2026-09-26": "추석", "2026-12-25": "기독탄신일", "2026-06-03": "전국동시지방선거", "2026-03-02": "대체공휴일(삼일절)", "2026-05-25": "대체공휴일(부처님오신날)", "2026-08-17": "대체공휴일(광복절)", "2026-10-05": "대체공휴일(개천절)", "2027-01-01": "1월1일", "2027-02-07": "설날", "2027-02-06": "설날", "2027-02-08": "설날", "2027-03-01": "삼일절", "2027-05-13": "부처님오신날", "2027-05-01": "노동절", "2027-05-05": "어린이날", "2027-06-06": "현충일", "2027-07-17": "제헌절", "2027-08-15": "광복절", "2027-10-03": "개천절", "2027-10-09": "한글날", "2027-09-15": "추석", "2027-09-14": "추석", "2027-09-16": "추석", "2027-12-25": "기독탄신일", "2027-02-09": "대체공휴일(설날)", "2027-05-03": "대체공휴일(노동절)", "2027-07-19": "대체공휴일(제헌절)", "2027-08-16": "대체공휴일(광복절)", "2027-10-04": "대체공휴일(개천절)", "2027-10-11": "대체공휴일(한글날)", "2027-12-27": "대체공휴일(기독탄신일)", "2028-01-01": "1월1일", "2028-01-27": "설날", "2028-01-26": "설날", "2028-01-28": "설날", "2028-03-01": "삼일절", "2028-05-02": "부처님오신날", "2028-05-01": "노동절", "2028-05-05": "어린이날", "2028-06-06": "현충일", "2028-07-17": "제헌절", "2028-08-15": "광복절", "2028-10-03": "개천절; 추석", "2028-10-09": "한글날", "2028-10-02": "추석", "2028-10-04": "추석", "2028-12-25": "기독탄신일", "2028-04-12": "국회의원선거일", "2028-10-05": "대체공휴일(추석)", "2029-01-01": "신정연휴", "2029-02-13": "설날", "2029-02-12": "설날 전날", "2029-02-14": "설날 다음날", "2029-03-01": "삼일절", "2029-05-20": "부처님오신날", "2029-05-01": "노동절", "2029-05-05": "어린이날", "2029-06-06": "현충일", "2029-07-17": "제헌절", "2029-08-15": "광복절", "2029-10-03": "개천절", "2029-10-09": "한글날", "2029-09-22": "추석", "2029-09-21": "추석 전날", "2029-09-23": "추석 다음날", "2029-12-25": "기독탄신일", "2029-05-07": "어린이날 대체 휴일", "2029-05-21": "부처님오신날 대체 휴일", "2029-09-24": "추석 대체 휴일", "2030-01-01": "신정연휴", "2030-02-03": "설날", "2030-02-02": "설날 전날", "2030-02-04": "설날 다음날", "2030-03-01": "삼일절", "2030-05-09": "부처님오신날", "2030-05-01": "노동절", "2030-05-05": "어린이날", "2030-06-06": "현충일", "2030-07-17": "제헌절", "2030-08-15": "광복절", "2030-10-03": "개천절", "2030-10-09": "한글날", "2030-09-12": "추석", "2030-09-11": "추석 전날", "2030-09-13": "추석 다음날", "2030-12-25": "기독탄신일", "2030-04-03": "대통령 선거일", "2030-06-12": "지방선거일", "2030-02-05": "설날 대체 휴일", "2030-05-06": "어린이날 대체 휴일", "2025-01-01": "1월1일", "2025-01-27": "임시공휴일", "2025-01-28": "설날", "2025-01-29": "설날", "2025-01-30": "설날", "2025-03-01": "삼일절", "2025-03-03": "대체공휴일", "2025-05-05": "어린이날; 부처님오신날", "2025-05-06": "대체공휴일", "2025-06-03": "임시공휴일(제21대 대통령 선거)", "2025-06-06": "현충일", "2025-08-15": "광복절", "2025-10-03": "개천절", "2025-10-05": "추석", "2025-10-06": "추석", "2025-10-07": "추석", "2025-10-08": "대체공휴일", "2025-10-09": "한글날", "2025-12-25": "기독탄신일"};
 const DEFAULTS = {
-  mode:'dated', year:2027, from:1, to:12, style:'1', yearPos:'month', rows:'6', weekStart:'0', dayCase:'lower', italic:false, monthItalic:false,
+  mode:'dated', count:1, year:2027, from:1, to:12, style:'1', yearPos:'month', rows:'6', weekStart:'0', dayCase:'lower', italic:false, monthItalic:false,
   font:"'Open Sans'", customFont:'', fsMonth:22, fsDay:9, fsDate:8, dateAlign:'center',
   lineColor:'#1a1a1a', lineW:.15, ink:'#2b2b2b', red:'#c8463a', yearColor:'#888888', satColor:false, sat:'#3a62a8',
   holidays:true, extraRed:'',
@@ -448,7 +449,7 @@ function wallPage(y, m, W, H) {
 function render() {
   css();
   const months = [];
-  if (st.mode === 'blank') months.push([null, null]);
+  if (st.mode === 'blank') for (let i = 0, n = Math.max(1, Math.min(36, Math.round(+st.count) || 1)); i < n; i++) months.push([null, null]); // 만년형: 원하는 장 수만큼
   else {
     const a = Math.max(1, Math.min(12, +st.from)), b = Math.max(a, Math.min(12, +st.to));
     for (let m = a; m <= b; m++) months.push([+st.year, m]);
@@ -457,9 +458,11 @@ function render() {
   document.getElementById('fsSheet').style.display = (st.format === 'insert' || yIns) ? '' : 'none';
   document.getElementById('fsSize').style.display = (st.format === 'insert' || yIns) ? '' : 'none';
   document.getElementById('fsWall').style.display = st.format === 'wall' ? '' : 'none';
-  document.getElementById('fsYear').style.display = (st.format === 'year' || (st.format === 'insert' && st.yearFront)) ? '' : 'none';
+  document.getElementById('fsYear').style.display = (st.format === 'year' || (st.format === 'insert' && st.yearFront && st.mode === 'dated')) ? '' : 'none';
   document.getElementById('yearSizeRow').style.display = st.format === 'year' ? '' : 'none';
-  document.getElementById('yearFrontRow').style.display = st.format === 'insert' ? '' : 'none';
+  document.getElementById('yearFrontRow').style.display = st.format === 'insert' && st.mode === 'dated' ? '' : 'none';
+  document.querySelectorAll('.datedRow').forEach(el => el.style.display = st.mode === 'dated' ? '' : 'none');
+  document.getElementById('countRow').style.display = st.mode === 'blank' ? '' : 'none';
   if (st.format === 'year') {
     const W = yIns ? +st.w : 210, H = yIns ? +st.h : 297;
     const yp = yearPage(+st.year, W, H);
@@ -493,7 +496,7 @@ function render() {
     save(); return;
   }
   const sp = months.map(([y, m]) => spread(y, m));
-  const yp = st.yearFront ? yearPage(+st.year, +st.w, +st.h) : '';
+  const yp = st.yearFront && st.mode === 'dated' ? yearPage(+st.year, +st.w, +st.h) : '';
   let html = '', hint = '';
   if (st.sheet === 'orig') {
     html = (yp ? `<div class="spread">${yp}</div>` : '') + sp.map(([L, R]) => `<div class="spread">${L}${R}</div>`).join('');
